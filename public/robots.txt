@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /_seo/
 
-Sitemap: https://dndstores.com/sitemap.xml
+Sitemap: https://projectvi.in/sitemap.xml

@@ -64,7 +64,7 @@ For an existing database, run **`supabase/admin-workflow.sql`** in the connected
 
 The production build writes route-specific HTML with titles, descriptions, canonical URLs, social previews, crawlable page copy, and structured data. Product pages include Product and BreadcrumbList data; cart, checkout, confirmation, and admin pages are marked `noindex`. The sitemap contains only indexable canonical URLs.
 
-`SITE.origin` in `src/data/catalog.js` is the canonical domain (`https://dndstores.com`). Update it if the production domain changes, then rebuild and deploy. After deployment, submit `/sitemap.xml` in Google Search Console and check the live URLs there. Rebuild after changing the product name or price so static search metadata stays current. Search appearance and rankings depend on search engines and cannot be guaranteed by code alone.
+`SITE.origin` in `src/data/catalog.js` is the canonical domain (`https://projectvi.in`). Update it if the production domain changes, then rebuild and deploy. The home page declares `/favicon.png` for search results, and `/favicon.svg` remains available as the vector asset. After deployment, submit `/sitemap.xml` in Google Search Console, inspect the home page, and request indexing. Rebuild after changing the product name or price so static search metadata stays current. Search appearance and rankings depend on search engines and cannot be guaranteed by code alone.
 
 ## Security notes
 

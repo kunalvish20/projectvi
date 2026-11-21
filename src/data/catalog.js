@@ -3,7 +3,7 @@ import {isPayUCheckout} from './checkoutMode.js';
 export const SITE = {
   name: 'Project VI',
   shortName: 'Project VI',
-  origin: 'https://dndstores.com',
+  origin: 'https://projectvi.in',
   supportEmail: '',
   creatorEmail: 'workdndstores@gmail.com',
   orderWhatsApp: '919731202959',

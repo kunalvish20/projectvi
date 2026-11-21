@@ -35,7 +35,7 @@ export function getSeoPage(path) {
     description = `Explore the 11-item GTA VI Collector's Box and ${isPayUCheckout ? 'buy now with secure PayU checkout' : 'buy now by requesting an order on WhatsApp'} with free standard delivery.`;
     heading = "GTA VI Collector's Edition";
   } else if (path === PRODUCT_PATH) {
-    title = `${PRODUCT.name} | Buy Now for ${format(PRODUCT.price)} | ${SITE.name}`;
+    title = `${PRODUCT.name} | BUY NOW THE COLLECTOR's BOX | ${SITE.name}`;
     description = `Buy the 11-item ${PRODUCT.name} for ${format(PRODUCT.price)}. Explore the featured items, review delivery details, and ${isPayUCheckout ? 'check out securely with PayU' : 'send your order request on WhatsApp'}.`;
     heading = PRODUCT.name;
     graph.push({
