@@ -13,11 +13,11 @@ export const INFO_PAGES = {
   privacy: {
     eyebrow: 'Policy',
     title: 'Privacy Policy',
-    copy: `${SITE.name} saves contact page email submissions, creator applications, and checkout contact and delivery details for review in a private admin dashboard. Checkout details may be saved while you type, even if you leave before sending an order request. WhatsApp order requests share the prepared customer message with WhatsApp only when the customer sends it; our team confirms payment and fulfilment separately. Real PayU orders, when enabled, are used to verify payments and arrange delivery. We also use Microsoft Clarity to understand how visitors use this website.`,
-    bullets: ['Cart data stays in your browser; checkout form details may be saved for follow-up when the database is configured', 'Contact emails, creator applications and checkout details are stored for admin review', 'WhatsApp order requests do not collect payment on this site', 'Microsoft Clarity collects usage data such as page visits, clicks, scrolling, and session recordings; contact, checkout and creator form content is masked'],
+    copy: `${SITE.name} saves contact page email submissions, creator applications, and checkout contact and delivery details for review in a private admin dashboard. Checkout details may be saved while you type, even if you leave before sending an order request. WhatsApp order requests share the prepared customer message with WhatsApp only when the customer sends it; our team confirms payment and fulfilment separately. Real PayU orders, when enabled, are used to verify payments and arrange delivery. We use Microsoft Clarity and Meta Pixel to understand website use and measure advertising.`,
+    bullets: ['Cart data stays in your browser; checkout form details may be saved for follow-up when the database is configured', 'Contact emails, creator applications and checkout details are stored for admin review', 'WhatsApp order requests do not collect payment on this site', 'Microsoft Clarity collects usage data such as page visits, clicks, scrolling, and session recordings; contact, checkout and creator form content is masked', 'Meta Pixel tracks page visits to measure advertising'],
     sections: [{
       heading: 'Website analytics',
-      copy: 'Microsoft Clarity may use cookies and similar technologies to measure website use. Clarity recordings help us improve the site. Form entries and payment IDs are masked from recordings. Microsoft processes the analytics data under its own privacy terms.'
+      copy: 'Microsoft Clarity may use cookies and similar technologies to measure website use. Clarity recordings help us improve the site. Form entries and payment IDs are masked from recordings. Microsoft processes the analytics data under its own privacy terms. Meta Pixel tracks page visits and may use cookies to measure advertising. Meta processes this data under its own privacy terms.'
     }]
   },
   contact: {
