@@ -13,7 +13,6 @@ import {formatOrderId} from '../lib/orderId';
 import './Checkout.css';
 
 const initialForm = {name: '', email: '', phone: '', pincode: '', address: '', city: '', state: ''};
-const SHOW_COUPON_SECTION = false;
 
 export function Checkout() {
   const {cart, subtotal, setQty, clearCart, productAvailable} = useStore();
@@ -31,9 +30,10 @@ export function Checkout() {
   const draftId = useRef(isPreviewCheckout ? getCheckoutDraftId() : null);
   const draftStatus = useRef('editing');
   const draftSnapshot = useRef({quantity: qty, customer: form});
-  const total = pendingPayment?.amount ?? (appliedCoupon ? 1 : getOrderTotal(PRODUCT.price, qty));
-  const handlingFee = pendingPayment ? Number(pendingPayment.handlingFee ?? 0) : (appliedCoupon ? 0 : HANDLING_FEE);
-  const activeCoupon = pendingPayment?.coupon ?? appliedCoupon;
+  const quotedCoupon = appliedCoupon?.quantity === qty ? appliedCoupon : null;
+  const total = pendingPayment?.amount ?? quotedCoupon?.amount ?? getOrderTotal(PRODUCT.price, qty);
+  const handlingFee = pendingPayment ? Number(pendingPayment.handlingFee ?? HANDLING_FEE) : HANDLING_FEE;
+  const activeCoupon = pendingPayment?.coupon ?? quotedCoupon?.code;
   const discount = activeCoupon ? Math.max(0, subtotal + handlingFee - total) : 0;
 
   const applyCoupon = async () => {
@@ -44,8 +44,8 @@ export function Checkout() {
       const response = await fetch('/api/payu-quote', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quantity:qty,couponCode})});
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Could not apply coupon.');
-      setAppliedCoupon(result.coupon);
-      setCouponMessage('Coupon applied. Your order total is ₹1.');
+      setAppliedCoupon({code: result.coupon, amount: result.amount, quantity: qty});
+      setCouponMessage(`Coupon applied. You save ${format(getOrderTotal(PRODUCT.price, qty) - result.amount)}.`);
     } catch (couponError) {
       setAppliedCoupon(null);
       setCouponMessage(couponError.message || 'Could not apply coupon.');
@@ -163,7 +163,7 @@ export function Checkout() {
         }
         return;
       }
-      await startPayUPayment({quantity: qty, customer, couponCode: appliedCoupon || undefined});
+      await startPayUPayment({quantity: qty, customer, couponCode: activeCoupon || undefined});
       setPendingPayment(getPendingPayU());
       // PayU Hosted Checkout navigates away. Never mark an order paid on redirect alone.
     } catch (paymentError) {
@@ -261,7 +261,7 @@ export function Checkout() {
                 <div><h2 id="checkout-payment-title">{isPreviewCheckout ? 'Order on WhatsApp' : 'Secure payment'}</h2><p>{isPreviewCheckout ? 'Review your estimated total before sending the request.' : 'Review your order total before opening secure PayU checkout.'}</p></div>
               </div>
               {isPreviewCheckout && <div className="checkout-gateway-notice"><MessageCircle size={19} aria-hidden="true" /><span>Due to heavy orders online payment is temporarily unavailable. Continue on WhatsApp and we will confirm your order and payment details there.</span></div>}
-              {SHOW_COUPON_SECTION && !isPreviewCheckout && <div className="checkout-coupon"><label htmlFor="checkout-coupon-code">Coupon code</label><div className="checkout-coupon-controls"><input id="checkout-coupon-code" value={couponCode} onChange={event=>{setCouponCode(event.target.value);setAppliedCoupon(null);setCouponMessage('')}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();applyCoupon()}}} placeholder="Enter coupon code" autoComplete="off" disabled={Boolean(pendingPayment) || loading || couponBusy} /><button type="button" onClick={applyCoupon} disabled={!couponCode.trim() || couponBusy || loading || Boolean(pendingPayment)}>{couponBusy ? 'Checking…' : 'Apply'}</button></div>{couponMessage && <p className={appliedCoupon?'checkout-coupon-success':'checkout-coupon-error'} role="status">{couponMessage}</p>}</div>}
+              {!isPreviewCheckout && <div className="checkout-coupon"><label htmlFor="checkout-coupon-code">Coupon code</label><div className="checkout-coupon-controls"><input id="checkout-coupon-code" value={couponCode} onChange={event=>{setCouponCode(event.target.value);setAppliedCoupon(null);setCouponMessage('')}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();applyCoupon()}}} placeholder="Enter coupon code" autoComplete="off" disabled={Boolean(pendingPayment) || loading || couponBusy} /><button type="button" onClick={applyCoupon} disabled={!couponCode.trim() || couponBusy || loading || Boolean(pendingPayment)}>{couponBusy ? 'Checking…' : 'Apply'}</button></div>{couponMessage && <p className={appliedCoupon?'checkout-coupon-success':'checkout-coupon-error'} role="status">{couponMessage}</p>}</div>}
               <div className="checkout-pay-total"><span>{isPreviewCheckout ? 'Estimated total' : 'Total to pay'}</span><strong aria-live="polite">{format(total)}</strong></div>
               {error && <p className="checkout-error" role="alert">{error}</p>}
               {productAvailable === false && <p className="checkout-error" role="alert">This product is currently unavailable. Please contact support before placing an order.</p>}

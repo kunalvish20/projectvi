@@ -30,6 +30,6 @@ export default async function handler(req,res){
   const gateway=`${payuBase()}/_payment`;
   const rows=await db('orders',{method:'POST',body:{txnid,access_hash:accessHash(accessToken),customer_name:name,customer_email:email,customer_phone:phone,address,city,state,pincode,quantity,amount:Number(amount),product_id:product.id,product_name:product.name,order_status:'pending_payment',payment_status:'pending',payment_provider:'payu',notes:priced.coupon?`Coupon ${priced.coupon} applied; original total INR ${getOrderTotal(product.price,quantity)}`:''}});
   if(!rows?.[0])throw new Error('Unable to create the order.');
-  return json(res,200,{gateway,fields:{...fields,hash},txnid,accessToken,handlingFee:priced.coupon?0:HANDLING_FEE,coupon:priced.coupon});
+  return json(res,200,{gateway,fields:{...fields,hash},txnid,accessToken,handlingFee:HANDLING_FEE,coupon:priced.coupon});
  }catch(err){console.error('payu-create',err.message);return json(res,500,{error:errorMessage(err)});}
 }
