@@ -26,6 +26,7 @@ function RouteView() {
   if (route === PRODUCT_PATH || route.startsWith('/product/')) return <ProductPage />;
   if (route === '/cart') return <Cart />;
   if (route === '/checkout') return <Checkout />;
+  if (route === '/xxxx') return <main className="page" style={{minHeight:'60vh',display:'grid',placeItems:'center'}}><h1>demo</h1></main>;
   if (route === '/thank-you') return <ThankYou />;
   if (route === '/payment-result') return <PaymentResult />;
   if (route === '/join-as-a-creator') return <CreatorPage />;
